@@ -5,7 +5,7 @@
 ## 怎么发文章（唯一要做的事）
 
 ```bash
-# 1. 在 docs/ 里新建一个 .md，比如 docs/我的新文章.md
+# 1. 新建或修改任何一个 .md（放在哪个文件夹都行）
 git add docs/我的新文章.md
 git commit -m "docs: 新增 我的新文章"
 git push
@@ -14,13 +14,17 @@ git push
 推送后 GitHub Actions 自动构建并发布，1~2 分钟后可访问：
 
 > `docs/我的新文章.md` → `https://wakeup28.github.io/docs/我的新文章/`
+>
+> `随便哪个文件夹/我的文章.md` → `https://wakeup28.github.io/随便哪个文件夹/我的文章/`
+
+**文件夹不用登记。** 仓库根目录下任何一个「里面有 `.md` 的文件夹」都会自动变成网站上的一个栏目，栏目名默认就是文件夹名。
 
 ## 目录结构
 
 | 路径 | 作用 |
 | --- | --- |
-| `docs/`、`learn/` | 文章目录。一个文件夹 = 网站上一个栏目 |
-| `site.config.mjs` | 站点标题、栏目名称、简介 |
+| 任意文件夹（`docs/`、`learn/`、`notes/`…） | 文章目录。**有 `.md` 就自动成为栏目**，不用登记 |
+| `site.config.mjs` | 站点标题、简介；可选地改栏目显示名/排序 |
 | `assets/base.css`、`assets/site.js` | 样式与前端脚本（目录高亮、代码复制、mermaid 渲染） |
 | `scripts/build.mjs` | Markdown → HTML |
 | `scripts/site-server.mjs` | 本地预览服务器 |
@@ -62,14 +66,25 @@ draft: true           # 草稿，不发布
 
 ## 新增一个栏目
 
-1. 新建文件夹，例如 `notes/`，放几个 `.md`
-2. 在 `site.config.mjs` 的 `sections` 里加一行：
+**不需要改任何配置。** 新建文件夹、放 `.md`、推送即可，例如：
 
-```js
-{ dir: 'notes', title: '笔记', description: '杂项笔记' },
+```bash
+mkdir notes && echo "# 第一篇笔记" > notes/第一篇.md
+git add notes && git commit -m "notes: 新栏目" && git push
 ```
 
-3. 推送即可。文件夹不存在或里面没有 `.md` 时会自动跳过，不会报错。
+→ 自动出现 `https://wakeup28.github.io/notes/`，栏目名显示为 `notes`。
+
+只有下面两种情况才需要动 `site.config.mjs`：
+
+- **想改显示名/描述/排序**：在 `sections` 里加一行 `{ dir: 'notes', title: '笔记', description: '杂项笔记' }`（列出的排前面，没列出的按文件夹名排在后面）
+- **想把某个文件夹排除在站点外**（比如放草稿的目录）：加进 `excludeDirs`，例如 `excludeDirs: ['drafts']`
+
+其他规则：
+
+- 文件夹名以 `_` 或 `.` 开头不会被扫描
+- 文件夹里没有 `.md` 时自动跳过，不会报错，也不会出现在导航里
+- 嵌套子目录没问题：`docs/专题/某文.md` → `/docs/专题/某文/`
 
 ## 本地预览
 
