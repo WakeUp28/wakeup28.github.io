@@ -1,0 +1,22 @@
+{
+  "name": "wakeup28-site",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WakeUp28 个人站点：Markdown -> 静态 HTML -> GitHub Pages",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/build.mjs && node scripts/site-server.mjs",
+    "serve": "node scripts/site-server.mjs",
+    "clean": "node -e \"require('node:fs').rmSync('_site',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.2",
+    "mermaid": "^13.0.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
